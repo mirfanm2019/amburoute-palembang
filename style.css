@@ -328,6 +328,7 @@ h2 {
   position: fixed;
   z-index: 2000;
   inset: 0;
+  pointer-events: none;
 }
 
 .walkthrough-spotlight {
@@ -339,9 +340,100 @@ h2 {
   pointer-events: none;
 }
 
-.walkthrough-card {
+.walkthrough-arrow {
   position: fixed;
   z-index: 2002;
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  pointer-events: none;
+}
+
+.walkthrough-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: walkthrough-arrow-pulse 1.4s ease-in-out infinite;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+}
+
+.walkthrough-arrow path {
+  fill: none;
+  stroke: #facc15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+
+.walkthrough-arrow circle {
+  fill: #facc15;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.walkthrough-search-arrow {
+  display: none !important;
+}
+
+.walkthrough-route-arrow {
+  display: none !important;
+}
+
+.walkthrough-arrow.is-search-step {
+  width: 48px;
+  height: 56px;
+}
+
+.walkthrough-arrow.is-search-step .walkthrough-map-arrow {
+  display: none;
+}
+
+.walkthrough-arrow.is-search-step .walkthrough-search-arrow {
+  display: block !important;
+  animation-name: walkthrough-arrow-up-pulse;
+}
+
+.walkthrough-arrow.is-route-step {
+  width: 48px;
+  height: 56px;
+}
+
+.walkthrough-arrow.is-route-step .walkthrough-map-arrow,
+.walkthrough-arrow.is-route-step .walkthrough-search-arrow {
+  display: none;
+}
+
+.walkthrough-arrow.is-route-step .walkthrough-route-arrow {
+  display: block !important;
+}
+
+@keyframes walkthrough-arrow-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes walkthrough-arrow-up-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.walkthrough-card {
+  position: fixed;
+  z-index: 2003;
   right: clamp(16px, 4vw, 56px);
   bottom: 24px;
   width: min(360px, calc(100vw - 32px));
@@ -351,6 +443,12 @@ h2 {
   border: 1px solid var(--garis);
   border-radius: 14px;
   box-shadow: 0 14px 40px #0f172a55;
+  pointer-events: auto;
+}
+
+.walkthrough.is-route-step .walkthrough-card {
+  top: 16px;
+  bottom: auto;
 }
 
 .walkthrough-card .walkthrough-step {
@@ -371,12 +469,15 @@ h2 {
   line-height: 1.5;
 }
 
-.walkthrough-card button {
+.walkthrough-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.walkthrough-actions button {
   min-height: 42px;
   padding: 10px 16px;
-  color: #fff;
-  background: var(--merah);
-  border: 0;
   border-radius: 8px;
   cursor: pointer;
   font: inherit;
@@ -384,11 +485,29 @@ h2 {
   font-weight: 750;
 }
 
-.walkthrough-card button:hover {
+.walkthrough-primary {
+  color: #fff;
+  background: var(--merah);
+  border: 0;
+}
+
+.walkthrough-primary:hover {
   background: var(--merah-gelap);
 }
 
-.walkthrough-card button:focus-visible {
+.walkthrough-actions .walkthrough-skip {
+  padding: 8px 4px;
+  color: var(--teks-redup);
+  background: transparent;
+  border: 0;
+}
+
+.walkthrough-skip:hover {
+  color: var(--teal);
+  text-decoration: underline;
+}
+
+.walkthrough-actions button:focus-visible {
   outline: 3px solid #2C687B66;
   outline-offset: 2px;
 }
@@ -407,6 +526,22 @@ h2 {
   header {
     min-height: 62px;
     font-size: 20px;
+  }
+
+  .walkthrough-card {
+    top: 16px;
+    right: 16px;
+    bottom: auto;
+  }
+
+  .walkthrough.is-search-step .walkthrough-card {
+    top: auto;
+    bottom: 16px;
+  }
+
+  .walkthrough.is-route-step .walkthrough-card {
+    top: 16px;
+    bottom: auto;
   }
 
   main {

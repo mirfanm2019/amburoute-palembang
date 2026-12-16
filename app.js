@@ -208,6 +208,7 @@ map.on("click", (event) => {
     event.latlng,
     "Lokasi ambulans dipilih. Tekan tombol untuk mencari rute."
   );
+  lanjutkanPanduanKePencarian();
 });
 
 // Meminta data jarak dan waktu jalan dari titik ambulans ke semua rumah sakit.
@@ -596,29 +597,46 @@ formPencarianLokasi.addEventListener("submit", async (event) => {
 
 const panduanAwal = document.getElementById("panduan-awal");
 const sorotanPanduan = panduanAwal.querySelector(".walkthrough-spotlight");
+const panahPanduan = panduanAwal.querySelector(".walkthrough-arrow");
 const nomorLangkahPanduan = document.getElementById("panduan-langkah");
 const judulPanduan = document.getElementById("panduan-judul");
 const deskripsiPanduan = document.getElementById("panduan-deskripsi");
 const tombolPanduan = document.getElementById("panduan-lanjut");
+const tombolLewatiPanduan = document.getElementById("panduan-skip");
 let langkahPanduan = 1;
 
 function perbaruiPanduanAwal() {
-  const langkah = langkahPanduan === 1
-    ? {
+  if (panduanAwal.hidden) return;
+
+  let langkah;
+  if (langkahPanduan === 1) {
+    langkah = {
       target: document.getElementById("map"),
       judul: "Tentukan posisi ambulans",
-      deskripsi: "Klik langsung pada peta Palembang untuk memilih titik awal ambulans.",
+      deskripsi: "Tekan atau klik bagian mana saja pada peta secara bebas untuk menentukan titik awal ambulans.",
       tombol: "Lanjut"
-    }
-    : {
+    };
+  } else if (langkahPanduan === 2) {
+    langkah = {
       target: formPencarianLokasi,
+      panahTarget: inputPencarianLokasi,
       judul: "Cari alamat di Palembang",
       deskripsi: "Atau ketik nama jalan atau lokasi di Palembang pada kolom pencarian.",
-      tombol: "Mulai Gunakan"
+      tombol: "Lanjut"
     };
+  } else {
+    langkah = {
+      target: tombolCari,
+      judul: "Tampilkan rumah sakit terdekat",
+      deskripsi: "Tekan Cari Rute Sekarang untuk melihat dua rumah sakit terdekat beserta rutenya.",
+      tombol: "Selesai"
+    };
+  }
   const bounds = langkah.target.getBoundingClientRect();
 
-  nomorLangkahPanduan.textContent = `Langkah ${langkahPanduan} dari 2`;
+  panduanAwal.classList.toggle("is-search-step", langkahPanduan === 2);
+  panduanAwal.classList.toggle("is-route-step", langkahPanduan === 3);
+  nomorLangkahPanduan.textContent = `Langkah ${langkahPanduan} dari 3`;
   judulPanduan.textContent = langkah.judul;
   deskripsiPanduan.textContent = langkah.deskripsi;
   tombolPanduan.textContent = langkah.tombol;
@@ -628,19 +646,84 @@ function perbaruiPanduanAwal() {
     width: `${bounds.width}px`,
     height: `${bounds.height}px`
   });
+  panahPanduan.classList.toggle("is-search-step", langkahPanduan === 2);
+  panahPanduan.classList.toggle("is-route-step", langkahPanduan === 3);
+
+  if (langkahPanduan === 1) {
+    const centerX = bounds.left + bounds.width * 0.72;
+    const centerY = bounds.top + bounds.height * 0.42;
+    const visibleLeft = Math.max(bounds.left, 32);
+    const visibleRight = Math.min(bounds.right, window.innerWidth - 32);
+    const visibleTop = Math.max(bounds.top, 32);
+    const visibleBottom = Math.min(bounds.bottom, window.innerHeight - 32);
+
+    Object.assign(panahPanduan.style, {
+      left: `${visibleRight >= visibleLeft
+        ? Math.min(Math.max(centerX, visibleLeft), visibleRight)
+        : Math.min(Math.max(centerX, 32), window.innerWidth - 32)}px`,
+      top: `${visibleBottom >= visibleTop
+        ? Math.min(Math.max(centerY, visibleTop), visibleBottom)
+        : Math.min(Math.max(centerY, 32), window.innerHeight - 32)}px`,
+      transform: "translate(-50%, -50%)"
+    });
+  } else if (langkahPanduan === 2) {
+    const panahBounds = langkah.panahTarget.getBoundingClientRect();
+    Object.assign(panahPanduan.style, {
+      left: `${panahBounds.left + panahBounds.width / 2}px`,
+      top: `${panahBounds.bottom + 2}px`,
+      transform: "translateX(-50%)"
+    });
+  } else {
+    Object.assign(panahPanduan.style, {
+      left: `${bounds.left + bounds.width / 2}px`,
+      top: `${bounds.top - 56}px`,
+      transform: "translateX(-50%)"
+    });
+  }
+}
+
+function lanjutkanPanduanKePencarian() {
+  if (panduanAwal.hidden || langkahPanduan !== 1) return;
+
+  langkahPanduan = 2;
+  inputPencarianLokasi.focus();
+  perbaruiPanduanAwal();
+}
+
+function lanjutkanPanduanKeRute() {
+  if (panduanAwal.hidden || langkahPanduan !== 2) return;
+
+  langkahPanduan = 3;
+  tombolCari.scrollIntoView({ block: "end" });
+  tombolCari.focus({ preventScroll: true });
+  perbaruiPanduanAwal();
 }
 
 tombolPanduan.addEventListener("click", () => {
   if (langkahPanduan === 1) {
-    langkahPanduan = 2;
-    perbaruiPanduanAwal();
+    lanjutkanPanduanKePencarian();
     return;
   }
 
-  panduanAwal.hidden = true;
-  panduanAwal.setAttribute("aria-hidden", "true");
+  if (langkahPanduan === 2) {
+    lanjutkanPanduanKeRute();
+    return;
+  }
+
+  tutupPanduan();
 });
 
+function tutupPanduan() {
+  panduanAwal.hidden = true;
+  panduanAwal.setAttribute("aria-hidden", "true");
+}
+
+tombolLewatiPanduan.addEventListener("click", tutupPanduan);
+tombolCari.addEventListener("click", () => {
+  if (!panduanAwal.hidden && langkahPanduan === 3) {
+    tutupPanduan();
+  }
+});
 window.addEventListener("resize", perbaruiPanduanAwal);
 window.addEventListener("scroll", perbaruiPanduanAwal, true);
 panduanAwal.hidden = false;

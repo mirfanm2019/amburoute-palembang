@@ -34,14 +34,29 @@
         </aside>
     </main>
 
-    <div id="panduan-awal" class="walkthrough" role="dialog" aria-modal="true"
+    <div id="panduan-awal" class="walkthrough" role="dialog" aria-modal="false"
         aria-labelledby="panduan-judul" aria-describedby="panduan-deskripsi" hidden>
         <div class="walkthrough-spotlight" aria-hidden="true"></div>
+        <div class="walkthrough-arrow" aria-hidden="true">
+            <svg class="walkthrough-map-arrow" viewBox="0 0 64 64">
+                <path d="M48 8C50 26 37 36 19 46M19 46l2-13M19 46l13-2" />
+                <circle cx="19" cy="46" r="4" />
+            </svg>
+            <svg class="walkthrough-search-arrow" viewBox="0 0 48 64">
+                <path d="M24 59V9M10 23 24 9l14 14" />
+            </svg>
+            <svg class="walkthrough-route-arrow" viewBox="0 0 48 60">
+                <path d="M24 4v50M10 40l14 14 14-14" />
+            </svg>
+        </div>
         <section class="walkthrough-card">
             <p id="panduan-langkah" class="walkthrough-step"></p>
             <h2 id="panduan-judul"></h2>
             <p id="panduan-deskripsi"></p>
-            <button id="panduan-lanjut" type="button"></button>
+            <div class="walkthrough-actions">
+                <button id="panduan-lanjut" class="walkthrough-primary" type="button"></button>
+                <button id="panduan-skip" class="walkthrough-skip" type="button">Lewati Panduan</button>
+            </div>
         </section>
     </div>
 
