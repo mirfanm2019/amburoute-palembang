@@ -250,32 +250,42 @@ async function getRoadDistances(start) {
     );
 }
 
-// Meminta validasi koordinat dan kandidat fallback dari Flask.
-async function getFallbackCandidates(start) {
-  const url = `/cari-terdekat/${start.lat}/${start.lng}`;
-  const response = await fetch(url);
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error || "Lokasi ambulans tidak valid.");
-  }
-  if (!Array.isArray(data.results)) {
-    throw new Error("Backend tidak mengirim daftar rumah sakit fallback.");
-  }
-
-  return data.results.map((result) => {
-    const hospital = hospitals.find((item) => item.name === result.name);
-    if (!hospital || !Number.isFinite(result.distance_km)) {
-      throw new Error("Backend mengirim data fallback yang tidak valid.");
-    }
-
-    return {
-      hospital,
-      distance: result.distance_km * 1000,
-      duration: null
-    };
-  });
+function hitungHaversineKm(lat1, lng1, lat2, lng2) {
+  const R = 6371; // Radius bumi dalam km
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLng = ((lng2 - lng1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLng / 2) *
+      Math.sin(dLng / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
 }
+
+async function getFallbackCandidates(start) {
+  // Validasi batas wilayah Palembang (sama seperti di app.py)
+  const isInsidePalembang =
+    start.lat >= -3.1162084 &&
+    start.lat <= -2.8545935 &&
+    start.lng >= 104.6137224 &&
+    start.lng <= 104.8606248;
+
+  if (!isInsidePalembang) {
+    throw new Error("Lokasi ambulans berada di luar cakupan wilayah Palembang.");
+  }
+
+  return hospitals
+    .map((hospital) => ({
+      hospital,
+      distance: hitungHaversineKm(start.lat, start.lng, hospital.lat, hospital.lng) * 1000,
+      duration: null,
+    }))
+    .sort((a, b) => a.distance - b.distance)
+    .slice(0, 2);
+}
+
 
 // Meminta bentuk geometri jalan untuk satu rumah sakit.
 async function getRouteGeometry(start, hospital) {
