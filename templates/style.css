@@ -1,0 +1,381 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #2C687B;
+  background: #FFF6F6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --merah: #DB1A1A;
+  --merah-gelap: #b81717;
+  --latar: #FFF6F6;
+  --mint: #8CC7C4;
+  --teal: #2C687B;
+  --teks-redup: #587d86;
+  --garis: #d7e8e7;
+  --bayangan: 0 8px 26px #2C687B12;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--latar);
+}
+
+header {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  padding: 0 clamp(18px, 4vw, 56px);
+  color: #fff;
+  background: var(--teal);
+  box-shadow: 0 3px 14px #DB1A1A24;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+
+#form-pencarian-lokasi {
+  display: flex;
+  width: min(720px, calc(100% - 36px));
+  gap: 9px;
+  margin: 22px auto 10px;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  box-shadow: var(--bayangan);
+}
+
+#input-pencarian-lokasi {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  color: var(--teal);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  outline: 0;
+  font: inherit;
+  font-size: 14px;
+}
+
+#input-pencarian-lokasi::placeholder {
+  color: #78939a;
+}
+
+#input-pencarian-lokasi:focus-visible {
+  box-shadow: inset 0 0 0 2px #8CC7C4;
+}
+
+#form-pencarian-lokasi button,
+#cari-rute {
+  min-height: 42px;
+  padding: 10px 16px;
+  color: #fff;
+  background: var(--merah);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  transition: background-color .15s ease, transform .15s ease;
+}
+
+#form-pencarian-lokasi button:hover,
+#cari-rute:not(:disabled):hover {
+  background: var(--merah-gelap);
+}
+
+#form-pencarian-lokasi button:active,
+#cari-rute:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+#form-pencarian-lokasi button:focus-visible,
+#cari-rute:focus-visible,
+.hasil-lokasi:focus-visible {
+  outline: 3px solid #2C687B66;
+  outline-offset: 2px;
+}
+
+#hasil-pencarian-lokasi {
+  display: grid;
+  width: min(720px, calc(100% - 36px));
+  gap: 6px;
+  margin: 0 auto 18px;
+}
+
+.hasil-lokasi {
+  width: 100%;
+  padding: 11px 13px;
+  color: var(--teal);
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.hasil-lokasi:hover {
+  background: #eaf5f4;
+  border-color: var(--mint);
+}
+
+main {
+  display: grid;
+  width: min(1480px, 100%);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  align-items: start;
+  gap: 18px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 56px) 36px;
+}
+
+main section,
+main aside {
+  min-width: 0;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  box-shadow: var(--bayangan);
+}
+
+h2 {
+  margin: 0 0 15px;
+  color: var(--teal);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+#map{
+  width: 100%; 
+    height: clamp(420px, 68vh, 680px);
+    background: var(--mint);
+    border: 1px solid rgb(99, 98, 98);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.custom-map-marker {
+  background: transparent;
+  border: 0;
+}
+
+.ambulance-pin {
+  width: 56px;
+  height: 44px;
+  filter: drop-shadow(0 2px 3px #17202d66);
+}
+
+.ambulance-pin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hospital-pin {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: #fff;
+  background: var(--merah);
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 7px;
+  box-shadow: 0 3px 10px #17202d55;
+  transform: rotate(-45deg);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.hospital-pin span {
+  transform: rotate(45deg);
+}
+
+.map-label {
+  padding: 5px 8px;
+  color: var(--teal);
+  background: #fff;
+  border: 1px solid var(--mint);
+  border-radius: 7px;
+  box-shadow: 0 2px 8px #2C687B22;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.map-label::before {
+  border-top-color: var(--mint);
+}
+
+#cari-rute {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+#cari-rute:disabled {
+  color: #777;
+  background: #e5e8e9;
+  cursor: not-allowed;
+}
+
+#hasil {
+  min-height: 56px;
+  padding: 12px;
+  color: var(--teal);
+  background: #f4f9f8;
+  border: 1px solid var(--garis);
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+#hasil p {
+  margin: 0;
+}
+
+#hasil > p + .hospital-result {
+  margin-top: 8px;
+}
+
+.hospital-result {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 0;
+  color: var(--teal);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--garis);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.hospital-result:hover,
+.hospital-result.is-selected {
+  color: #174e61;
+  background: #eaf5f4;
+}
+
+.hospital-result:focus-visible {
+  outline: 3px solid #2C687B66;
+  outline-offset: 2px;
+}
+
+.hospital-result.is-selected {
+  border-left: 3px solid var(--teal);
+  padding-left: 8px;
+}
+
+.hospital-result-name {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.hospital-result-details {
+  color: var(--teks-redup);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.hospital-result + .hospital-result {
+  margin-top: 2px;
+}
+
+#hasil > p + .hospital-result {
+  border-top: 1px solid var(--garis);
+}
+
+.leaflet-container {
+  color: var(--teal);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+}
+
+.leaflet-popup-content {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
+  }
+
+  #map {
+    min-height: 480px;
+  }
+}
+
+@media (max-width: 700px) {
+  header {
+    min-height: 62px;
+    font-size: 20px;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-bottom: 24px;
+  }
+
+  main section,
+  main aside {
+    padding: 16px;
+  }
+
+  #map {
+    min-height: 55vh;
+    max-height: 680px;
+  }
+}
+
+@media (max-width: 420px) {
+  #form-pencarian-lokasi {
+    width: calc(100% - 24px);
+    gap: 5px;
+  }
+
+  #input-pencarian-lokasi {
+    padding: 9px 7px;
+    font-size: 13px;
+  }
+
+  #form-pencarian-lokasi button {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  #hasil-pencarian-lokasi {
+    width: calc(100% - 24px);
+  }
+
+  main {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  main section,
+  main aside {
+    padding: 13px;
+  }
+}

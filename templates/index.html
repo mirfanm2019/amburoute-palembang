@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Penentu Rute Ambulans</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+    <header>AmbuRoute</header>
+    <form id="form-pencarian-lokasi">
+        <input id="input-pencarian-lokasi" type="search" placeholder="Cari alamat di Palembang"
+            aria-label="Cari alamat di Palembang" required>
+        <button type="submit">Cari Lokasi</button>
+    </form>
+    <div id="hasil-pencarian-lokasi" aria-live="polite"></div>
+
+    <main>
+        <section>
+            <h2>Pilih Lokasi Ambulans</h2>
+            <div id="map"></div>
+        </section>
+        <aside>
+            <h2>Rumah Sakit Terdekat</h2>
+            <button id="cari-rute" type="button">
+                Cari Rute Sekarang
+            </button>
+            <div id="hasil"></div>
+        </aside>
+    </main>
+
+
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
