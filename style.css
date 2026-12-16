@@ -248,6 +248,10 @@ h2 {
   margin: 0;
 }
 
+#hasil .hasil-panduan {
+  color: var(--teks-redup);
+}
+
 #hasil > p + .hospital-result {
   margin-top: 8px;
 }
@@ -314,6 +318,79 @@ h2 {
 .leaflet-popup-content {
   font-size: 13px;
   font-weight: 700;
+}
+
+.walkthrough[hidden] {
+  display: none;
+}
+
+.walkthrough {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+}
+
+.walkthrough-spotlight {
+  position: fixed;
+  z-index: 2001;
+  border: 3px solid #fff;
+  border-radius: 12px;
+  box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.65);
+  pointer-events: none;
+}
+
+.walkthrough-card {
+  position: fixed;
+  z-index: 2002;
+  right: clamp(16px, 4vw, 56px);
+  bottom: 24px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 20px;
+  color: var(--teal);
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px #0f172a55;
+}
+
+.walkthrough-card .walkthrough-step {
+  margin: 0 0 8px;
+  color: var(--teks-redup);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.walkthrough-card h2 {
+  margin-bottom: 8px;
+}
+
+.walkthrough-card > p:not(.walkthrough-step) {
+  margin: 0 0 16px;
+  color: var(--teks-redup);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.walkthrough-card button {
+  min-height: 42px;
+  padding: 10px 16px;
+  color: #fff;
+  background: var(--merah);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.walkthrough-card button:hover {
+  background: var(--merah-gelap);
+}
+
+.walkthrough-card button:focus-visible {
+  outline: 3px solid #2C687B66;
+  outline-offset: 2px;
 }
 
 @media (max-width: 900px) {

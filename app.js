@@ -594,3 +594,55 @@ formPencarianLokasi.addEventListener("submit", async (event) => {
   }
 });
 
+const panduanAwal = document.getElementById("panduan-awal");
+const sorotanPanduan = panduanAwal.querySelector(".walkthrough-spotlight");
+const nomorLangkahPanduan = document.getElementById("panduan-langkah");
+const judulPanduan = document.getElementById("panduan-judul");
+const deskripsiPanduan = document.getElementById("panduan-deskripsi");
+const tombolPanduan = document.getElementById("panduan-lanjut");
+let langkahPanduan = 1;
+
+function perbaruiPanduanAwal() {
+  const langkah = langkahPanduan === 1
+    ? {
+      target: document.getElementById("map"),
+      judul: "Tentukan posisi ambulans",
+      deskripsi: "Klik langsung pada peta Palembang untuk memilih titik awal ambulans.",
+      tombol: "Lanjut"
+    }
+    : {
+      target: formPencarianLokasi,
+      judul: "Cari alamat di Palembang",
+      deskripsi: "Atau ketik nama jalan atau lokasi di Palembang pada kolom pencarian.",
+      tombol: "Mulai Gunakan"
+    };
+  const bounds = langkah.target.getBoundingClientRect();
+
+  nomorLangkahPanduan.textContent = `Langkah ${langkahPanduan} dari 2`;
+  judulPanduan.textContent = langkah.judul;
+  deskripsiPanduan.textContent = langkah.deskripsi;
+  tombolPanduan.textContent = langkah.tombol;
+  Object.assign(sorotanPanduan.style, {
+    left: `${bounds.left}px`,
+    top: `${bounds.top}px`,
+    width: `${bounds.width}px`,
+    height: `${bounds.height}px`
+  });
+}
+
+tombolPanduan.addEventListener("click", () => {
+  if (langkahPanduan === 1) {
+    langkahPanduan = 2;
+    perbaruiPanduanAwal();
+    return;
+  }
+
+  panduanAwal.hidden = true;
+  panduanAwal.setAttribute("aria-hidden", "true");
+});
+
+window.addEventListener("resize", perbaruiPanduanAwal);
+window.addEventListener("scroll", perbaruiPanduanAwal, true);
+panduanAwal.hidden = false;
+perbaruiPanduanAwal();
+

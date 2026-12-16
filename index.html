@@ -28,10 +28,22 @@
             <button id="cari-rute" type="button">
                 Cari Rute Sekarang
             </button>
-            <div id="hasil"></div>
+            <div id="hasil">
+                <p class="hasil-panduan">Klik bagian mana saja pada peta Palembang untuk menentukan posisi awal ambulans, atau gunakan kolom pencarian alamat di atas.</p>
+            </div>
         </aside>
     </main>
 
+    <div id="panduan-awal" class="walkthrough" role="dialog" aria-modal="true"
+        aria-labelledby="panduan-judul" aria-describedby="panduan-deskripsi" hidden>
+        <div class="walkthrough-spotlight" aria-hidden="true"></div>
+        <section class="walkthrough-card">
+            <p id="panduan-langkah" class="walkthrough-step"></p>
+            <h2 id="panduan-judul"></h2>
+            <p id="panduan-deskripsi"></p>
+            <button id="panduan-lanjut" type="button"></button>
+        </section>
+    </div>
 
     
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
